@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint</title>
+    <link rel="stylesheet" href="pro2.css">
+    <script src="pro2.js"></script>
+</head>
+<body>
+
+    <header>
+        <p>Submit Complaint</p>
+    </header>
+
+    <main>
+        <div class="box">
+            <form>
+
+                <!-- EMAIL (AUTO FILLED) -->
+                <input type="email" id="email" readonly><br><br>
+
+                <!-- STUDENT NAME -->
+                <input type="text" placeholder="Student Name" required><br><br>
+
+                <!-- DATE -->
+                <input type="date" id="date" readonly><br><br>
+
+                <!-- TIME -->
+                <input type="time" id="time" readonly><br><br>
+
+                <!-- COMPLAINT TYPE -->
+                <select required>
+                    <option value="">Select Complaint Type</option>
+                    <option>Academic</option>
+                    <option>Hostel</option>
+                    <option>Technical</option>
+                    <option>Facility</option>
+                    <option>Other</option>
+                </select><br><br>
+
+                <!-- FILE UPLOAD -->
+                <input type="file" accept="image/*,video/*"><br><br>
+
+                <!-- TEXT AREA -->
+                <textarea rows="5" placeholder="Write your complaint..." required></textarea><br><br>
+
+                <button type="submit">Submit</button>
+
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // AUTO FILL EMAIL (simulate logged-in user)
+        document.getElementById("email").value = "student123@erp.com";
+
+        // AUTO FILL DATE & TIME
+        const now = new Date();
+
+        document.getElementById("date").value = now.toISOString().split("T")[0];
+
+        document.getElementById("time").value = now.toTimeString().slice(0,5);
+    </script>
+
+</body>
+</html>
